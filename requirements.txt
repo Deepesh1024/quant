@@ -1,0 +1,36 @@
+# Core backend
+fastapi
+uvicorn[standard]
+sse-starlette
+python-multipart
+python-dotenv
+
+# Data
+yfinance==0.2.51
+requests
+beautifulsoup4
+pandas
+numpy
+
+# Technical analysis (pure Python, no C deps)
+pandas-ta
+
+# Forecasting
+statsmodels
+
+# Plotting / charting
+plotly
+matplotlib
+pillow
+
+# AI / LLM
+langchain
+langchain-groq
+langchain-core
+
+# Video generation
+moviepy==1.0.3
+gtts
+
+# Caching
+joblib

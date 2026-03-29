@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XtractAI — AI for the Indian Investor</title>
+  <meta name="description" content="Neuro-symbolic AI investment intelligence for Indian equity markets." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.plot.ly/plotly-2.29.1.min.js"></script>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- ── Sidebar ───────────────────────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-hex">₹</div>
+      <div class="logo-body">
+        <span class="logo-name">Xtract<span class="accent">AI</span></span>
+        <span class="logo-tagline">Market Intelligence</span>
+      </div>
+    </div>
+
+    <div class="nav-section-label">Modules</div>
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-tab="radar" id="nav-radar">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a7 7 0 0 1 7 7"/><path d="M12 2a4 4 0 0 1 4 4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
+        <span class="nav-label">Opportunity Radar</span>
+        <span class="nav-badge badge-live">LIVE</span>
+      </button>
+      <button class="nav-item" data-tab="chart" id="nav-chart">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span class="nav-label">Chart Intelligence</span>
+      </button>
+      <button class="nav-item" data-tab="chat" id="nav-chat">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span class="nav-label">Market ChatGPT</span>
+        <span class="nav-badge badge-ai">AI</span>
+      </button>
+      <button class="nav-item" data-tab="video" id="nav-video">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+        <span class="nav-label">Video Engine</span>
+        <span class="nav-badge badge-new">NEW</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="market-status" id="market-status">
+        <div class="status-dot"></div>
+        <span>NSE Live Data</span>
+      </div>
+      <div class="powered-by">Powered by Groq · GPT-OSS 120B</div>
+    </div>
+  </aside>
+
+  <!-- ── Main Content ──────────────────────────────────────────────────── -->
+  <main class="main-content" id="main-content">
+
+    <!-- ══ Opportunity Radar ════════════════════════════════════════════ -->
+    <div class="tab-pane active" id="tab-radar">
+      <div class="tab-header-bar">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Opportunity Radar</h1>
+            <p class="page-sub">AI signal-finder across top NSE stocks — insider trades, bulk deals &amp; technicals</p>
+          </div>
+          <div class="header-actions">
+            <div class="filter-bar" id="radar-filters">
+              <button class="filter-btn active" data-filter="ALL">All</button>
+              <button class="filter-btn" data-filter="STRONG_BUY">Strong Buy</button>
+              <button class="filter-btn" data-filter="BUY">Buy</button>
+              <button class="filter-btn" data-filter="BREAKOUT">Breakout</button>
+              <button class="filter-btn" data-filter="RED_FLAG">Red Flag</button>
+            </div>
+            <button class="btn btn-ghost-gold" id="radar-refresh-btn" onclick="window.radarRefresh()">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.24"/></svg>
+              Refresh
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="tab-body">
+        <div class="radar-grid" id="radar-grid">
+          <div class="loading-state" id="radar-loading">
+            <div class="spinner"></div>
+            <p class="loading-label">Scanning 30 NSE stocks with neuro-symbolic AI…</p>
+            <p class="loading-sub">Checking insider trades · bulk deals · technicals</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ Chart Intelligence ═══════════════════════════════════════════ -->
+    <div class="tab-pane" id="tab-chart">
+      <div class="tab-header-bar">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Chart Intelligence</h1>
+            <p class="page-sub">Pattern detection · back-tested win rates · VAR multivariate forecast</p>
+          </div>
+          <div class="header-actions">
+            <select class="select-input" id="ticker-select"><option value="">— Select Stock —</option></select>
+            <select class="select-input" id="period-select">
+              <option value="3mo">3 Months</option>
+              <option value="6mo">6 Months</option>
+              <option value="1y">1 Year</option>
+            </select>
+            <button class="btn btn-gold" onclick="window.loadChart()">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              Analyze
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="tab-body">
+        <div class="chart-layout">
+          <div class="chart-main-panel">
+            <div class="glass-card">
+              <div class="card-header">
+                <span class="card-title" id="chart-ticker-label">Select a stock to analyze</span>
+                <div class="toggle-row" id="indicator-toggles">
+                  <label class="toggle-pill on" id="pill-ema"><span class="pip"></span><input type="checkbox" id="show-ema" checked> EMA</label>
+                  <label class="toggle-pill on" id="pill-bb"><span class="pip"></span><input type="checkbox" id="show-bb" checked> Bollinger</label>
+                  <label class="toggle-pill on" id="pill-vol"><span class="pip"></span><input type="checkbox" id="show-volume" checked> Volume</label>
+                </div>
+              </div>
+              <div id="candlestick-chart" class="plotly-container"></div>
+            </div>
+            <div class="glass-card">
+              <div class="card-header"><span class="card-title">RSI + MACD Momentum</span></div>
+              <div id="rsi-macd-chart" class="plotly-container short"></div>
+            </div>
+          </div>
+          <div class="chart-side-panel">
+            <div class="glass-card">
+              <div class="card-header"><span class="card-title">Technical Snapshot</span></div>
+              <div id="indicator-display"><div class="empty-state">Select a stock</div></div>
+            </div>
+            <div class="glass-card">
+              <div class="card-header"><span class="card-title">Detected Patterns</span></div>
+              <div id="patterns-display"><div class="empty-state">No patterns yet</div></div>
+            </div>
+            <div class="glass-card">
+              <div class="card-header"><span class="card-title">5-Day VAR Forecast</span></div>
+              <div id="forecast-display"><div class="empty-state">Run analysis first</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ Market ChatGPT ════════════════════════════════════════════════ -->
+    <div class="tab-pane" id="tab-chat">
+      <div class="tab-header-bar">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Market ChatGPT</h1>
+            <p class="page-sub">Neuro-symbolic AI with real NSE data, citations &amp; portfolio intelligence</p>
+          </div>
+        </div>
+      </div>
+      <div class="tab-body" style="flex:1;min-height:0;">
+        <div class="chat-layout" style="flex:1;min-height:0;">
+          <div class="chat-sidebar-panel">
+            <div class="suggestions-panel">
+              <div class="panel-label">Try asking</div>
+              <button class="suggested-q" onclick="window.sendSuggestion('Analyse RELIANCE.NS — is it a buy or sell right now?')">Analyse RELIANCE.NS — buy or sell?</button>
+              <button class="suggested-q" onclick="window.sendSuggestion('Which Nifty stocks have insider buying above ₹5Cr in the last 2 weeks?')">Insider buying &gt;₹5Cr?</button>
+              <button class="suggested-q" onclick="window.sendSuggestion('Explain the technical outlook for TCS.NS with chart patterns')">TCS.NS technical outlook?</button>
+              <button class="suggested-q" onclick="window.sendSuggestion('Is HDFCBANK.NS undervalued based on PE and DCF?')">HDFCBANK.NS valuation?</button>
+              <button class="suggested-q" onclick="window.sendSuggestion('What sector is leading the market today and which stocks are breaking out?')">Market leaders today?</button>
+            </div>
+            <div class="suggestions-panel">
+              <div class="panel-label">Portfolio Analysis</div>
+              <p style="font-size:0.73rem;color:var(--txt-lo);margin-bottom:10px;">Upload CSV: ticker, quantity, avg_buy_price</p>
+              <label class="upload-zone" id="portfolio-upload" for="portfolio-file">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <span id="upload-label">Drop CSV here or click to browse</span>
+              </label>
+              <input type="file" id="portfolio-file" accept=".csv" style="display:none" onchange="window.uploadPortfolio(this)" />
+            </div>
+          </div>
+          <div class="chat-main-panel">
+            <div class="chat-messages" id="chat-messages">
+              <div class="chat-bubble assistant">
+                <div class="bubble-avatar">AI</div>
+                <div class="bubble-body">
+                  <p>Namaste! I am <strong>XtractAI</strong> — your AI investment analyst for Indian equity markets.</p>
+                  <p style="margin-top:6px;">Ask me about technicals, fundamentals, insider activity, valuation, or upload your portfolio for analysis.</p>
+                  <div class="source-badges" style="margin-top:10px;">
+                    <span class="source-badge">NSE Live Data</span>
+                    <span class="source-badge">GPT-OSS 120B</span>
+                    <span class="source-badge">Neuro-Symbolic AI</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="chat-input-bar" id="chat-input-bar">
+              <textarea class="chat-textarea" id="chat-input" placeholder="Ask anything about Indian markets…" rows="1" onkeydown="window.chatKeydown(event)"></textarea>
+              <button class="chat-send-btn" id="chat-send-btn" onclick="window.sendChatMessage()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ Video Engine ══════════════════════════════════════════════════ -->
+    <div class="tab-pane" id="tab-video">
+      <div class="tab-header-bar">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">AI Video Engine</h1>
+            <p class="page-sub">Auto-generate 45-second market wraps — live data, AI narration, animated charts</p>
+          </div>
+          <div id="preload-status" style="display:none;font-size:0.75rem;color:var(--txt-mid);">
+            <span id="preload-label">Pre-rendering in background…</span>
+          </div>
+        </div>
+      </div>
+      <div class="tab-body">
+        <div class="video-layout">
+          <div class="flex-col gap-6">
+            <div class="glass-card gold-accent">
+              <div class="card-header"><span class="card-title">Generate Market Wrap</span></div>
+              <p style="font-size:0.77rem;color:var(--txt-mid);line-height:1.65;margin-bottom:12px;">
+                Fetches live NSE data → animates sector race → AI script → voice narration → MP4.
+                <br><span style="color:var(--gold);">Starts rendering automatically on page load.</span>
+              </p>
+              <div class="preload-bar-wrap" id="preload-bar-wrap">
+                <div class="preload-bar" id="preload-bar"></div>
+              </div>
+              <div id="video-progress" style="display:none;margin-top:10px;">
+                <div id="video-steps-list"></div>
+              </div>
+              <button class="btn btn-gold btn-lg w-full" id="gen-video-btn" onclick="window.generateVideo()" style="justify-content:center;margin-top:14px;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                Generate Today's Market Wrap
+              </button>
+              <div id="video-script-box" style="display:none" class="script-box">
+                <div style="font-size:0.62rem;font-weight:700;color:var(--txt-lo);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">AI Script</div>
+                <p id="video-script-text" class="script-text"></p>
+              </div>
+            </div>
+            <div id="video-download" style="display:none;">
+              <a id="video-download-link" class="btn btn-ghost w-full" href="/api/video/file" download="market_wrap.mp4" style="justify-content:center;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Download MP4
+              </a>
+            </div>
+          </div>
+          <div class="glass-card teal-accent">
+            <div class="card-header">
+              <span class="card-title">Preview</span>
+              <span id="video-ready-badge" style="display:none;font-size:0.6rem;font-weight:700;color:var(--green);background:var(--green-dim);border:1px solid var(--green-bdr);padding:3px 9px;border-radius:20px;">READY</span>
+            </div>
+            <div class="video-hero" id="video-hero">
+              <div class="video-hero-placeholder" id="video-placeholder">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <p>Video pre-renders in background — ready when you arrive</p>
+              </div>
+              <video id="video-player" controls style="display:none;width:100%;height:100%;"></video>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="/static/js/app.js"></script>
+<script src="/static/js/radar.js"></script>
+<script src="/static/js/chart.js"></script>
+<script src="/static/js/chat.js"></script>
+<script src="/static/js/video.js"></script>
+</body>
+</html>
